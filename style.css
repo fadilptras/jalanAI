@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── ROOT PALETTE ── */
+:root {
+    --bg-deep:     #0a0c0f;
+    --bg-surface:  #111418;
+    --bg-card:     #161b22;
+    --bg-raised:   #1c2230;
+    --border:      rgba(255,255,255,0.07);
+    --border-glow: rgba(94,170,255,0.25);
+    --accent-road: #E8C547;   /* kuning marka jalan */
+    --accent-blue: #5EAAFF;
+    --accent-green:#4ECDC4;
+    --accent-red:  #FF6B6B;
+    --text-1:      #F0F4FF;
+    --text-2:      #8B95A8;
+    --text-3:      #505866;
+    --font-main:   'Space Grotesk', sans-serif;
+    --font-mono:   'JetBrains Mono', monospace;
+}
+
+/* ── GLOBAL RESET ── */
+html, body, [class*="css"] {
+    font-family: var(--font-main) !important;
+    color: var(--text-1);
+}
+.stApp {
+    background: var(--bg-deep);
+}
+.main .block-container {
+    padding: 2rem 2.5rem 4rem;
+    max-width: 1200px;
+}
+
+/* ── SIDEBAR ── */
+[data-testid="stSidebar"] {
+    background: var(--bg-surface) !important;
+    border-right: 1px solid var(--border) !important;
+}
+[data-testid="stSidebar"] {
+    transform: none !important;
+    visibility: visible !important;
+    display: block !important;
+}
+[data-testid="stSidebar"] * {
+    font-family: var(--font-main) !important;
+    color: var(--text-1) !important;
+}
+[data-testid="stSidebar"] .stMarkdown h2,
+[data-testid="stSidebar"] .stMarkdown h3 {
+    color: var(--accent-road) !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+}
+
+/* Sidebar label */
+[data-testid="stSidebar"] label {
+    color: var(--text-2) !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.04em !important;
+}
+
+/* Number inputs & sliders */
+[data-testid="stSidebar"] input {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-1) !important;
+    border-radius: 6px !important;
+}
+[data-testid="stSidebar"] .stSlider > div > div > div {
+    background: var(--accent-road) !important;
+}
+
+/* Sidebar button */
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    background: var(--accent-road) !important;
+    color: #0a0c0f !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-family: var(--font-main) !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.06em !important;
+    padding: 0.7rem 1.2rem !important;
+    cursor: pointer !important;
+    transition: all 0.2s !important;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: #f5d55a !important;
+    transform: translateY(-1px);
+}
+
+/* Sidebar hr */
+[data-testid="stSidebar"] hr {
+    border-color: var(--border) !important;
+    margin: 1.2rem 0 !important;
+}
+
+/* ── MAIN HEADER HERO ── */
+.hero-wrap {
+    position: relative;
+    padding: 2.5rem 0 2rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+.hero-road {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--accent-road) 0px, var(--accent-road) 40px,
+        transparent 40px, transparent 70px
+    );
+    opacity: 0.7;
+}
+.hero-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+}
+.hero-title span {
+    color: var(--accent-road);
+}
+.hero-sub {
+    font-size: 0.88rem;
+    color: var(--text-2);
+    margin-top: 0.6rem;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+}
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.25);
+    color: var(--accent-road);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ── METRIC CARDS (JST RESULT) ── */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+.metric-card:hover {
+    border-color: rgba(255,255,255,0.14);
+}
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent-color, var(--accent-road));
+}
+.metric-icon {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+.metric-label {
+    font-size: 0.7rem;
+    color: var(--text-3);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+.metric-unit {
+    font-size: 0.65rem;
+    color: var(--text-3);
+}
+.metric-value {
+    font-family: var(--font-mono) !important;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--text-1);
+    letter-spacing: -0.01em;
+}
+
+/* ── RAB IDEAL CARD ── */
+.rab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+}
+.rab-detail {
+    font-size: 0.78rem;
+    color: var(--text-2);
+    line-height: 2;
+    font-family: var(--font-mono);
+}
+.rab-total-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 0.3rem;
+    text-align: right;
+}
+.rab-total-value {
+    font-family: var(--font-mono) !important;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--accent-road);
+    letter-spacing: -0.02em;
+    text-align: right;
+}
+
+/* ── ROAD PROGRESS VIZ ── */
+.road-viz-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    margin-bottom: 2rem;
+}
+.road-track {
+    height: 48px;
+    background: var(--bg-raised);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    margin: 1rem 0;
+    border: 1px solid var(--border);
+}
+.road-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: linear-gradient(90deg, var(--accent-green), #3ab8b0);
+    transition: width 0.8s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+}
+.road-fill-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #0a0c0f;
+}
+/* Dashed center line on road */
+.road-track::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px;
+    transform: translateY(-50%);
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.12) 0, rgba(255,255,255,0.12) 20px,
+        transparent 20px, transparent 35px
+    );
+}
+.road-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+}
+
+/* ── DECISION CARD ── */
+.decision-ok {
+    background: rgba(78,205,196,0.06);
+    border: 1px solid rgba(78,205,196,0.2);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+.decision-warn {
+    background: rgba(255,107,107,0.05);
+    border: 1px solid rgba(255,107,107,0.2);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+}
+.decision-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+.decision-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-green);
+    margin-bottom: 0.3rem;
+}
+.decision-title-warn {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 0.8rem;
+}
+.decision-body {
+    font-size: 0.85rem;
+    color: var(--text-2);
+    line-height: 1.6;
+}
+.decision-body strong { color: var(--text-1); }
+
+.greedy-result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.2rem;
+}
+.greedy-stat {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+.greedy-stat-label {
+    font-size: 0.65rem;
+    color: var(--text-3);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+.greedy-stat-value {
+    font-family: var(--font-mono) !important;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-1);
+}
+.greedy-stat-value.accent { color: var(--accent-road); }
+.greedy-stat-value.muted  { color: var(--text-2); font-size: 0.88rem; }
+
+/* ── IDLE / INFO STATE ── */
+.idle-state {
+    text-align: center;
+    padding: 5rem 2rem;
+}
+.idle-road-art {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.25;
+    letter-spacing: 0.15em;
+}
+.idle-msg {
+    font-size: 0.85rem;
+    color: var(--text-3);
+    line-height: 1.7;
+}
+
+/* ── STREAMLIT OVERRIDES ── */
+.stSpinner > div { color: var(--accent-road) !important; }
+.stWarning {
+    background: rgba(232,197,71,0.07) !important;
+    border: 1px solid rgba(232,197,71,0.2) !important;
+    border-radius: 8px !important;
+    color: var(--accent-road) !important;
+    font-size: 0.8rem !important;
+}
+
+/* Hide Streamlit chrome */
+#MainMenu, footer, header { visibility: hidden; }
+.stDeployButton { display: none !important; }
+
+[data-testid="collapsedControl"] {
+    display: none !important;
+}
